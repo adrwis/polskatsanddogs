@@ -1,0 +1,561 @@
+---
+import { Image } from 'astro:assets';
+import KamciaLayout from '../layouts/KamciaLayout.astro';
+import KamciaHeader from '../components/KamciaHeader.astro';
+import KamciaFooter from '../components/KamciaFooter.astro';
+import kamciaPhoto from '../assets/kamcia.png';
+import portret10 from '../assets/portrety/10.png';
+import portret3 from '../assets/portrety/3.png';
+import portret2 from '../assets/portrety/2.png';
+
+const base = '/polskatsanddogs';
+---
+
+<KamciaLayout title="Kamila Wiśniewska — Pet Portrait Artist">
+  <link slot="head" rel="preload" href="/polskatsanddogs/hero-pets.svg" as="image" type="image/svg+xml" />
+
+  <KamciaHeader isHome />
+
+  <main id="main-content">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="k-container">
+        <div class="hero-content animate-on-scroll">
+          <p class="hero-tagline">Handcrafted portraits that capture<br>the soul of your beloved companion</p>
+          <div class="hero-cta">
+            <a href="#portfolio" class="paw-btn">
+              <svg class="paw-svg" viewBox="0 0 200 220" aria-hidden="true">
+                <path class="paw-pad" d="M100,72 C142,72 158,92 158,125 C158,160 134,186 100,186 C66,186 42,160 42,125 C42,92 58,72 100,72 Z"/>
+                <ellipse class="paw-toe" cx="30" cy="62" rx="22" ry="30" transform="rotate(-20 30 62)"/>
+                <ellipse class="paw-toe" cx="72" cy="42" rx="20" ry="28" transform="rotate(-5 72 42)"/>
+                <ellipse class="paw-toe" cx="128" cy="42" rx="20" ry="28" transform="rotate(5 128 42)"/>
+                <ellipse class="paw-toe" cx="170" cy="62" rx="22" ry="30" transform="rotate(20 170 62)"/>
+              </svg>
+              <span class="paw-btn-text">View<br>Portfolio</span>
+            </a>
+            <button class="paw-btn" data-open-order>
+              <svg class="paw-svg" viewBox="0 0 200 220" aria-hidden="true">
+                <path class="paw-pad" d="M100,72 C142,72 158,92 158,125 C158,160 134,186 100,186 C66,186 42,160 42,125 C42,92 58,72 100,72 Z"/>
+                <ellipse class="paw-toe" cx="30" cy="62" rx="22" ry="30" transform="rotate(-20 30 62)"/>
+                <ellipse class="paw-toe" cx="72" cy="42" rx="20" ry="28" transform="rotate(-5 72 42)"/>
+                <ellipse class="paw-toe" cx="128" cy="42" rx="20" ry="28" transform="rotate(5 128 42)"/>
+                <ellipse class="paw-toe" cx="170" cy="62" rx="22" ry="30" transform="rotate(20 170 62)"/>
+              </svg>
+              <span class="paw-btn-text">Order a<br>Painting</span>
+            </button>
+          </div>
+          <div class="hero-illustration">
+            <img src="/polskatsanddogs/hero-pets.svg" alt="Playful dogs and cats illustration" width="750" height="400" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ME ===== -->
+    <section id="about" class="about">
+      <div class="k-container">
+        <div class="about-grid">
+          <div class="about-photo about-photo--framed animate-on-scroll">
+            <Image src={kamciaPhoto} alt="Kamila Wiśniewska with a pet" widths={[340, 532]} sizes="(min-width: 768px) 340px, 100vw" />
+          </div>
+          <div class="about-content animate-on-scroll delay-1">
+            <h2>About Me</h2>
+            <p>
+              By profession, I'm a lawyer — but my true passion has always been painting.
+              I create handcrafted portraits of your beloved pets using techniques such as
+              <strong>oil paints</strong>, <strong>pastels</strong>, <strong>pastel pencils</strong>,
+              and <strong>watercolors</strong>.
+            </p>
+            <p>
+              I paint on canvas or paper, in any size you desire. Each portrait is made with
+              love and attention to detail, capturing the unique personality of your furry companion.
+            </p>
+            <button class="k-btn k-btn-primary" data-open-order>Order a Painting</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="k-divider">
+      <span class="k-divider-line"></span>
+      <span class="k-divider-paw"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="17" rx="5.5" ry="4.5"/><ellipse cx="6" cy="9" rx="2.5" ry="3.2" transform="rotate(-12 6 9)"/><ellipse cx="11" cy="6" rx="2.2" ry="2.8"/><ellipse cx="16.5" cy="7.5" rx="2.2" ry="2.8" transform="rotate(8 16.5 7.5)"/><ellipse cx="20" cy="12" rx="2.2" ry="3" transform="rotate(25 20 12)"/></svg></span>
+      <span class="k-divider-paw"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="17" rx="5.5" ry="4.5"/><ellipse cx="6" cy="9" rx="2.5" ry="3.2" transform="rotate(-12 6 9)"/><ellipse cx="11" cy="6" rx="2.2" ry="2.8"/><ellipse cx="16.5" cy="7.5" rx="2.2" ry="2.8" transform="rotate(8 16.5 7.5)"/><ellipse cx="20" cy="12" rx="2.2" ry="3" transform="rotate(25 20 12)"/></svg></span>
+      <span class="k-divider-paw"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="17" rx="5.5" ry="4.5"/><ellipse cx="6" cy="9" rx="2.5" ry="3.2" transform="rotate(-12 6 9)"/><ellipse cx="11" cy="6" rx="2.2" ry="2.8"/><ellipse cx="16.5" cy="7.5" rx="2.2" ry="2.8" transform="rotate(8 16.5 7.5)"/><ellipse cx="20" cy="12" rx="2.2" ry="3" transform="rotate(25 20 12)"/></svg></span>
+      <span class="k-divider-line"></span>
+    </div>
+
+    <!-- ===== PORTFOLIO ===== -->
+    <section id="portfolio" class="portfolio">
+      <div class="k-container">
+        <h2 class="k-section-title animate-on-scroll">Portfolio</h2>
+        <div class="portfolio-grid">
+          <a href={`${base}/oil-paintings`} class="portfolio-tile animate-on-scroll delay-1">
+            <div class="tile-img">
+              <Image src={portret10} alt="Oil paintings" widths={[400, 600]} sizes="(min-width: 768px) 33vw, 100vw" />
+            </div>
+            <div class="tile-overlay">
+              <h3>Oil Paintings</h3>
+              <span class="tile-cta">View gallery &rarr;</span>
+            </div>
+          </a>
+          <a href={`${base}/pastels`} class="portfolio-tile animate-on-scroll delay-2">
+            <div class="tile-img">
+              <Image src={portret3} alt="Pastels" widths={[400, 600]} sizes="(min-width: 768px) 33vw, 100vw" />
+            </div>
+            <div class="tile-overlay">
+              <h3>Pastels</h3>
+              <span class="tile-cta">View gallery &rarr;</span>
+            </div>
+          </a>
+          <a href={`${base}/pencils`} class="portfolio-tile animate-on-scroll delay-3">
+            <div class="tile-img">
+              <Image src={portret2} alt="Pencils" widths={[400, 600]} sizes="(min-width: 768px) 33vw, 100vw" />
+            </div>
+            <div class="tile-overlay">
+              <h3>Pencils</h3>
+              <span class="tile-cta">View gallery &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="k-divider">
+      <span class="k-divider-line"></span>
+      <span class="k-divider-paw"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="17" rx="5.5" ry="4.5"/><ellipse cx="6" cy="9" rx="2.5" ry="3.2" transform="rotate(-12 6 9)"/><ellipse cx="11" cy="6" rx="2.2" ry="2.8"/><ellipse cx="16.5" cy="7.5" rx="2.2" ry="2.8" transform="rotate(8 16.5 7.5)"/><ellipse cx="20" cy="12" rx="2.2" ry="3" transform="rotate(25 20 12)"/></svg></span>
+      <span class="k-divider-paw"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="17" rx="5.5" ry="4.5"/><ellipse cx="6" cy="9" rx="2.5" ry="3.2" transform="rotate(-12 6 9)"/><ellipse cx="11" cy="6" rx="2.2" ry="2.8"/><ellipse cx="16.5" cy="7.5" rx="2.2" ry="2.8" transform="rotate(8 16.5 7.5)"/><ellipse cx="20" cy="12" rx="2.2" ry="3" transform="rotate(25 20 12)"/></svg></span>
+      <span class="k-divider-paw"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="17" rx="5.5" ry="4.5"/><ellipse cx="6" cy="9" rx="2.5" ry="3.2" transform="rotate(-12 6 9)"/><ellipse cx="11" cy="6" rx="2.2" ry="2.8"/><ellipse cx="16.5" cy="7.5" rx="2.2" ry="2.8" transform="rotate(8 16.5 7.5)"/><ellipse cx="20" cy="12" rx="2.2" ry="3" transform="rotate(25 20 12)"/></svg></span>
+      <span class="k-divider-line"></span>
+    </div>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="contact">
+      <div class="k-container">
+        <h2 class="k-section-title animate-on-scroll">Get in Touch</h2>
+        <p class="contact-sub animate-on-scroll delay-1">Have a question or want to say hello? Drop me a message.</p>
+        <div class="animate-on-scroll delay-2">
+          <form class="k-form" id="contact-form" action="https://formsubmit.co/ajax/b8f1248899be1a67e341bb6093f200fcf10f8b5d630e064aabd0c5c0f93dd743" method="POST">
+            <input type="text" name="_honeypot" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <input type="hidden" name="_botcheck" value="" />
+            <div class="k-form-group">
+              <label for="c-name">Full Name *</label>
+              <input type="text" id="c-name" name="name" required autocomplete="name" maxlength="100" />
+            </div>
+            <div class="k-form-group">
+              <label for="c-email">Email *</label>
+              <input type="email" id="c-email" name="email" required autocomplete="email" maxlength="254" />
+            </div>
+            <div class="k-form-group">
+              <label for="c-message">Message *</label>
+              <textarea id="c-message" name="message" rows="5" required maxlength="2000"></textarea>
+            </div>
+            <div class="k-form-group k-form-group--consent">
+              <label class="k-consent-label">
+                <input type="checkbox" name="consent" required aria-required="true" />
+                <span>I consent to the processing of my personal data for the purpose of responding to my inquiry, in accordance with the <a href="/polskatsanddogs/privacy-policy" target="_blank" rel="noopener">privacy policy</a>. *</span>
+              </label>
+              <p class="k-consent-terms-note">By submitting this form, you accept the <a href="/polskatsanddogs/terms" target="_blank" rel="noopener">terms of service</a>.</p>
+            </div>
+            <input type="hidden" name="_next" value="https://adrwis.github.io/polskatsanddogs/" />
+            <button type="submit" class="k-btn k-btn-primary">Send</button>
+            <div class="k-form-status" id="contact-status" role="alert"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <KamciaFooter />
+
+  <!-- ===== ORDER MODAL ===== -->
+  <div id="order"></div>
+  <div class="k-modal" id="order-modal" aria-hidden="true">
+    <div class="k-modal-overlay" data-close-order></div>
+    <div class="k-modal-content" role="dialog" aria-modal="true" aria-labelledby="order-title">
+      <button type="button" class="k-modal-close" data-close-order aria-label="Close">&times;</button>
+      <h3 id="order-title">Order a Painting</h3>
+      <p>Fill out the form below and I'll get back to you within 48 hours.</p>
+      <form class="k-form" id="order-form" action="https://formsubmit.co/ajax/b8f1248899be1a67e341bb6093f200fcf10f8b5d630e064aabd0c5c0f93dd743" method="POST">
+        <input type="text" name="_honeypot" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <input type="hidden" name="_botcheck" value="" />
+        <div class="k-form-group">
+          <label for="o-name">Full Name *</label>
+          <input type="text" id="o-name" name="name" required autocomplete="name" maxlength="100" />
+        </div>
+        <div class="k-form-group">
+          <label for="o-email">Email *</label>
+          <input type="email" id="o-email" name="email" required autocomplete="email" maxlength="254" />
+        </div>
+        <div class="k-form-group">
+          <label for="o-order">Order Details *</label>
+          <textarea id="o-order" name="order" rows="4" required maxlength="3000"
+            placeholder="Describe what you'd like: pet type, size, technique, reference photo details..."></textarea>
+        </div>
+        <div class="k-form-group">
+          <label for="o-questions">Questions <span style="font-weight:300;">(optional)</span></label>
+          <textarea id="o-questions" name="questions" rows="3" maxlength="1000"></textarea>
+        </div>
+        <div class="k-form-group k-form-group--consent">
+          <label class="k-consent-label">
+            <input type="checkbox" name="consent" required aria-required="true" />
+            <span>I consent to the processing of my personal data for the purpose of processing my order request, in accordance with the <a href="/polskatsanddogs/privacy-policy" target="_blank" rel="noopener">privacy policy</a>. *</span>
+          </label>
+          <p class="k-consent-terms-note">By submitting this form, you accept the <a href="/polskatsanddogs/terms" target="_blank" rel="noopener">terms of service</a>.</p>
+        </div>
+        <input type="hidden" name="_next" value="https://adrwis.github.io/polskatsanddogs/" />
+        <button type="submit" class="k-btn k-btn-primary">Send Order Request</button>
+        <div class="k-form-status" id="order-status" role="alert"></div>
+      </form>
+    </div>
+  </div>
+
+</KamciaLayout>
+
+<style>
+  /* ===== HERO ===== */
+  .hero {
+    padding: 1.5rem 0 1.5rem;
+    text-align: center;
+    position: relative;
+    background:
+      radial-gradient(ellipse at 50% 80%, color-mix(in srgb, var(--k-accent-light) 15%, transparent) 0%, transparent 65%);
+  }
+
+  .hero-tagline {
+    font-family: var(--k-font-heading);
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--k-text-light);
+    margin-bottom: 1rem;
+    letter-spacing: 0.02em;
+    line-height: 1.6;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 0;
+  }
+
+  /* ===== PAW BUTTONS — SVG shape ===== */
+  .paw-btn {
+    position: relative;
+    display: inline-block;
+    width: 115px;
+    height: 125px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.4s ease;
+    filter: drop-shadow(0 5px 15px color-mix(in srgb, var(--k-accent-dark) 30%, transparent));
+  }
+  .paw-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    filter: drop-shadow(0 12px 28px color-mix(in srgb, var(--k-accent-dark) 40%, transparent));
+  }
+
+  .paw-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .paw-pad,
+  .paw-toe {
+    fill: var(--k-accent-dark);
+    transition: fill 0.35s ease;
+  }
+  .paw-btn:hover .paw-pad,
+  .paw-btn:hover .paw-toe {
+    fill: var(--k-accent);
+  }
+
+  .paw-btn-text {
+    position: absolute;
+    top: 62%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--k-font-heading);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    color: var(--k-white);
+    text-align: center;
+    white-space: nowrap;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero-illustration {
+    max-width: 750px;
+    margin: -0.5rem auto 0;
+    padding: 0 1rem;
+  }
+
+  .hero-illustration img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--k-accent-dark) 8%, transparent));
+  }
+
+  /* ===== ABOUT ===== */
+  .about {
+    padding: 4rem 0;
+    background: var(--k-bg-alt);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .about-photo {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .about-photo img {
+    border-radius: 10px;
+    box-shadow: 0 8px 30px color-mix(in srgb, var(--k-text) 12%, transparent);
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .about-content h2 {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.02em;
+  }
+
+  .about-content p {
+    color: var(--k-text);
+    line-height: 1.8;
+    font-size: 1rem;
+  }
+
+  .about-content strong {
+    color: var(--k-accent-dark);
+    font-weight: 700;
+  }
+
+  .about-content .k-btn {
+    margin-top: 0.75rem;
+  }
+
+  /* ===== PORTFOLIO ===== */
+  .portfolio {
+    padding: 4rem 0;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .portfolio-tile {
+    position: relative;
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    text-decoration: none;
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--k-text) 8%, transparent);
+    transition: box-shadow 0.3s ease;
+  }
+  .portfolio-tile:hover {
+    box-shadow: 0 8px 32px color-mix(in srgb, var(--k-text) 16%, transparent);
+  }
+
+  .tile-img {
+    position: absolute;
+    inset: 0;
+  }
+  .tile-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .portfolio-tile:hover .tile-img img {
+    transform: scale(1.05);
+  }
+
+  .tile-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+    background: linear-gradient(
+      to top,
+      rgba(61, 50, 41, 0.7) 0%,
+      rgba(61, 50, 41, 0.15) 50%,
+      transparent 100%
+    );
+    transition: background 0.3s ease;
+  }
+  .portfolio-tile:hover .tile-overlay {
+    background: linear-gradient(
+      to top,
+      rgba(61, 50, 41, 0.8) 0%,
+      rgba(61, 50, 41, 0.2) 60%,
+      transparent 100%
+    );
+  }
+
+  .tile-overlay h3 {
+    color: var(--k-white);
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.25rem;
+  }
+
+  .tile-cta {
+    font-family: var(--k-font-heading);
+    font-size: 0.9rem;
+    color: var(--k-accent-light);
+    letter-spacing: 0.04em;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .portfolio-tile:hover .tile-cta {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== CONTACT ===== */
+  .contact {
+    padding: 4rem 0;
+    background: var(--k-bg-alt);
+  }
+
+  .contact-sub {
+    text-align: center;
+    color: var(--k-text-light);
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    font-style: italic;
+    font-family: var(--k-font-heading);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (min-width: 768px) {
+    .about-grid {
+      grid-template-columns: 1fr 1.3fr;
+      gap: 3.5rem;
+    }
+
+    .about-photo {
+      max-width: 100%;
+      margin: 0;
+    }
+
+    .portfolio-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .portfolio-tile {
+      aspect-ratio: 3 / 4;
+    }
+
+    .hero { padding: 3.5rem 0 4rem; }
+    .about { padding: 5rem 0; }
+    .portfolio { padding: 5rem 0; }
+    .contact { padding: 5rem 0; }
+  }
+</style>
+
+<script>
+  import { initAntiBot } from '../scripts/anti-bot';
+  import { handleFormSubmit, enhanceFormA11y } from '../scripts/form-submit';
+
+  // Initialize anti-bot protection
+  initAntiBot();
+
+  // Enhance forms with aria-invalid/aria-describedby (WCAG 3.3.1)
+  document.querySelectorAll<HTMLFormElement>('.k-form').forEach(enhanceFormA11y);
+
+  // ===== ORDER MODAL =====
+  let _orderTrigger: Element | null = null;
+  const modal = document.getElementById('order-modal');
+
+  function openModal() {
+    if (!modal) return;
+    _orderTrigger = document.activeElement;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if ((window as any)._kTrapFocus) (window as any)._kTrapFocus(modal);
+  }
+
+  function closeModal() {
+    if (!modal || !modal.classList.contains('is-open')) return;
+    if ((window as any)._kReleaseFocus) (window as any)._kReleaseFocus(modal, _orderTrigger);
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    const form = modal.querySelector('form') as HTMLFormElement | null;
+    const status = modal.querySelector('.k-form-status') as HTMLElement | null;
+    if (form) form.reset();
+    if (status) { status.className = 'k-form-status'; status.textContent = ''; }
+  }
+
+  document.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('[data-open-order]')) { e.preventDefault(); openModal(); }
+    if ((e.target as Element).closest('[data-close-order]')) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('is-open')) closeModal();
+  });
+
+  // ===== FORM SUBMISSIONS =====
+  const contactForm = document.getElementById('contact-form') as HTMLFormElement | null;
+  const orderForm = document.getElementById('order-form') as HTMLFormElement | null;
+
+  const contactT = {
+    botSuccess: 'Thank you! Your message has been sent.',
+    sending: 'Sending...',
+    success: 'Thank you! Your message has been sent.',
+    error: 'Something went wrong. Please try again or email me directly.',
+  };
+
+  const orderT = {
+    botSuccess: 'Thank you! Your order request has been sent.',
+    sending: 'Sending...',
+    success: "Thank you! Your order request has been sent. I'll get back to you soon!",
+    error: 'Something went wrong. Please try again or email me directly.',
+  };
+
+  contactForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = document.getElementById('contact-status')!;
+    await handleFormSubmit(e.target as HTMLFormElement, status, contactT);
+  });
+
+  orderForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = document.getElementById('order-status')!;
+    await handleFormSubmit(e.target as HTMLFormElement, status, orderT, {
+      onSuccess: () => setTimeout(closeModal, 2000),
+    });
+  });
+</script>

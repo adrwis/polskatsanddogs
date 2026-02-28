@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="240" viewBox="0 0 180 240" fill="none" stroke="#C8AD8C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Head -->
+  <ellipse cx="90" cy="52" rx="28" ry="24"/>
+  <!-- Left ear (floppy) -->
+  <path d="M65,38 C50,32 38,40 36,55 C34,68 42,78 52,74"/>
+  <!-- Right ear (floppy) -->
+  <path d="M115,38 C130,32 142,40 144,55 C146,68 138,78 128,74"/>
+  <!-- Eyes -->
+  <circle cx="78" cy="48" r="3.5" fill="#C8AD8C"/>
+  <circle cx="102" cy="48" r="3.5" fill="#C8AD8C"/>
+  <!-- Nose -->
+  <ellipse cx="90" cy="62" rx="5" ry="3.5" fill="#C8AD8C"/>
+  <!-- Mouth -->
+  <path d="M90,65 L90,70 C88,73 85,74 83,72"/>
+  <path d="M90,70 C92,73 95,74 97,72"/>
+  <!-- Body left -->
+  <path d="M68,72 C55,90 45,120 42,155 C40,180 48,200 60,210"/>
+  <!-- Body right -->
+  <path d="M112,72 C125,90 135,120 138,155 C140,180 132,200 120,210"/>
+  <!-- Front left leg -->
+  <path d="M55,170 L50,210 C50,218 62,218 62,210 L64,175"/>
+  <!-- Front right leg -->
+  <path d="M118,172 L120,210 C120,218 132,218 132,210 L128,175"/>
+  <!-- Tail -->
+  <path d="M135,150 C148,138 158,120 160,105 C161,95 155,92 152,100 C148,115 145,135 140,148"/>
+  <!-- Collar -->
+  <path d="M68,72 C75,78 105,78 112,72" stroke-dasharray="3,2"/>
+</svg>

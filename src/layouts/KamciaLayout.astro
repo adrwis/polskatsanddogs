@@ -1,0 +1,1164 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+import { ViewTransitions } from 'astro:transitions';
+
+const {
+  title = "Kamila Wiśniewska — Pet Portrait Artist",
+  description = "Handcrafted pet portraits by Kamila Wiśniewska. Oil paintings, pastels, and pencil drawings that capture the soul of your beloved companion."
+} = Astro.props;
+
+// Self-hosted fonts (GDPR-compliant, no Google Fonts requests)
+// Only latin + latin-ext subsets loaded (saves ~4 unnecessary subsets per font)
+import '@fontsource/dancing-script/latin-400.css';
+import '@fontsource/dancing-script/latin-ext-400.css';
+import '@fontsource/cormorant-garamond/latin-300.css';
+import '@fontsource/cormorant-garamond/latin-ext-300.css';
+import '@fontsource/cormorant-garamond/latin-400.css';
+import '@fontsource/cormorant-garamond/latin-ext-400.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-ext-500.css';
+import '@fontsource/cormorant-garamond/latin-300-italic.css';
+import '@fontsource/cormorant-garamond/latin-ext-300-italic.css';
+import '@fontsource/cardo/latin-400.css';
+import '@fontsource/cardo/latin-ext-400.css';
+import '@fontsource/cardo/latin-700.css';
+import '@fontsource/cardo/latin-ext-700.css';
+
+// SEO: canonical + OG URLs
+const base = '/polskatsanddogs';
+const siteUrl = 'https://adrwis.github.io';
+const canonicalUrl = `${siteUrl}${Astro.url.pathname}`;
+const ogImage = `${siteUrl}${base}/og-kamcia.png`;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content={description}>
+  <title>{title}</title>
+
+  <!-- SEO: canonical -->
+  <link rel="canonical" href={canonicalUrl} />
+  <link rel="alternate" hreflang="en" href={canonicalUrl} />
+  <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:alt" content="Golden Retriever pet portrait by Kamila Wiśniewska" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Kamila Wiśniewska — Pet Portraits" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <meta name="twitter:image:alt" content="Golden Retriever pet portrait by Kamila Wiśniewska" />
+
+  <link rel="icon" href="/polskatsanddogs/favicon-kamcia.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/polskatsanddogs/apple-touch-icon.png" />
+  <link rel="manifest" href="/polskatsanddogs/manifest.webmanifest" />
+  <meta name="theme-color" content="#8B6F4E" />
+  <script is:inline>
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/polskatsanddogs/sw.js', { scope: '/polskatsanddogs/' }); }
+  </script>
+  <link rel="preconnect" href="https://formsubmit.co" />
+  <!-- Theme: apply saved preference before paint to prevent flash -->
+  <script is:inline>
+    (function(){var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');else if(t&&t!=='light'){localStorage.setItem('theme','light');}})();
+  </script>
+
+  <!-- Per-page head content (e.g. preload) -->
+  <slot name="head" />
+
+  <!-- View Transitions for smooth page navigation -->
+  <ViewTransitions />
+
+  <!-- Fonts self-hosted via @fontsource (imported in frontmatter) -->
+
+  <!-- Structured data: Person schema -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kamila Wiśniewska",
+    "url": "https://adrwis.github.io/polskatsanddogs/",
+    "image": "https://adrwis.github.io/polskatsanddogs/og-kamcia.png",
+    "jobTitle": "Pet Portrait Artist",
+    "description": "Handcrafted pet portraits in oil paintings, pastels, and pencil drawings.",
+    "sameAs": ["https://www.instagram.com/polskats.and.dogs/"],
+    "makesOffer": [
+      { "@type": "Offer", "itemOffered": { "@type": "CreativeWork", "name": "Oil Painting Pet Portrait", "description": "Custom oil painting of your pet on canvas" } },
+      { "@type": "Offer", "itemOffered": { "@type": "CreativeWork", "name": "Pastel Pet Portrait", "description": "Custom pastel portrait of your pet" } },
+      { "@type": "Offer", "itemOffered": { "@type": "CreativeWork", "name": "Pencil Pet Portrait", "description": "Custom pencil drawing of your pet" } }
+    ]
+  })} />
+</head>
+<body>
+  <!-- Skip link for accessibility (WCAG 2.4.1) -->
+  <a href="#main-content" class="k-skip-link">Skip to content</a>
+
+  <slot />
+
+  <script is:inline>
+    (function() {
+      // === One-time global setup (guarded against View Transitions re-runs) ===
+      if (!window._kGlobalInit) {
+        window._kGlobalInit = true;
+
+        // Sticky header shadow on scroll (single listener)
+        window._kScrollHandler = function() {
+          var header = document.querySelector('.k-header');
+          if (header) {
+            if (window.scrollY > 10) { header.classList.add('is-scrolled'); }
+            else { header.classList.remove('is-scrolled'); }
+          }
+        };
+        window.addEventListener('scroll', window._kScrollHandler, { passive: true });
+
+        // Focus trap helper (WCAG 2.4.3)
+        window._kTrapFocus = function(container) {
+          var focusable = container.querySelectorAll('a[href], button:not([disabled]), input:not([type="hidden"]), textarea, select, [tabindex]:not([tabindex="-1"])');
+          if (!focusable.length) return;
+          var first = focusable[0];
+          var last = focusable[focusable.length - 1];
+          first.focus();
+          container._focusTrapHandler = function(e) {
+            if (e.key !== 'Tab') return;
+            if (e.shiftKey) {
+              if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+            } else {
+              if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }
+          };
+          container.addEventListener('keydown', container._focusTrapHandler);
+        };
+        window._kReleaseFocus = function(container, returnEl) {
+          if (container._focusTrapHandler) {
+            container.removeEventListener('keydown', container._focusTrapHandler);
+            delete container._focusTrapHandler;
+          }
+          if (returnEl && returnEl.focus) returnEl.focus();
+        };
+
+        // Global Escape key for lightbox (single listener)
+        document.addEventListener('keydown', function(e) {
+          var lb = document.querySelector('.k-lightbox.is-open');
+          if (e.key === 'Escape' && lb) {
+            window._kReleaseFocus(lb, window._kLbTrigger);
+            lb.classList.remove('is-open');
+            lb.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+          }
+        });
+      }
+
+      // === Per-page setup (runs on each View Transition) ===
+
+      // Clean up previous observer
+      if (window._kObserver) { window._kObserver.disconnect(); window._kObserver = null; }
+
+      // Scroll animations
+      var els = document.querySelectorAll('.animate-on-scroll');
+      if (els.length > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window._kObserver = new IntersectionObserver(function(entries) {
+          entries.forEach(function(e) {
+            if (e.isIntersecting) { e.target.classList.add('is-visible'); window._kObserver.unobserve(e.target); }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(function(el) { window._kObserver.observe(el); });
+      } else {
+        els.forEach(function(el) { el.classList.add('is-visible'); });
+      }
+
+      // Clean up previous lightbox
+      var oldLb = document.querySelector('.k-lightbox');
+      if (oldLb) oldLb.remove();
+
+      // Lightbox for gallery images
+      var galleryImgs = document.querySelectorAll('.k-gallery-img img');
+      if (galleryImgs.length > 0) {
+        var lb = document.createElement('div');
+        lb.className = 'k-lightbox';
+        lb.setAttribute('role', 'dialog');
+        lb.setAttribute('aria-modal', 'true');
+        lb.setAttribute('aria-label', 'Image lightbox');
+        lb.setAttribute('aria-hidden', 'true');
+        lb.innerHTML = '<button class="k-lightbox-close" aria-label="Close">\u00d7</button><img src="" alt="" /><span class="k-lightbox-hint">Click anywhere or press Escape to close</span>';
+        document.body.appendChild(lb);
+        var lbImg = lb.querySelector('img');
+
+        function openLB(src, alt) {
+          window._kLbTrigger = document.activeElement;
+          lbImg.src = src;
+          lbImg.alt = alt || '';
+          lb.classList.add('is-open');
+          lb.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          window._kTrapFocus(lb);
+        }
+        function closeLB() {
+          if (!lb.classList.contains('is-open')) return;
+          window._kReleaseFocus(lb, window._kLbTrigger);
+          lb.classList.remove('is-open');
+          lb.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+        }
+
+        galleryImgs.forEach(function(el) {
+          el.setAttribute('tabindex', '0');
+          el.setAttribute('role', 'button');
+          el.setAttribute('aria-label', 'View ' + (el.alt || 'image') + ' in lightbox');
+          el.addEventListener('click', function() { openLB(this.src, this.alt); });
+          el.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLB(this.src, this.alt); }
+          });
+        });
+
+        lb.addEventListener('click', function(e) {
+          if (e.target !== lbImg) closeLB();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+
+<style is:global>
+  /* ============================================
+     KAMCIA GLOBAL STYLES — Warm Artist Palette
+     ============================================ */
+  :root {
+    --k-bg: #FAF7F2;
+    --k-bg-alt: #F3ECE2;
+    --k-text: #3D3229;
+    --k-text-light: #6A5B4D;
+    --k-accent: #B8956A;
+    --k-accent-dark: #8B6F4E;
+    --k-accent-light: #D4BC9A;
+    --k-white: #FFFFFF;
+    --k-border: #E8DED0;
+    --k-success: #5a8a5e;
+    --k-error: #a85454;
+
+    --k-font-script: 'Dancing Script', cursive;
+    --k-font-heading: 'Cormorant Garamond', Georgia, serif;
+    --k-font-body: 'Cardo', Georgia, serif;
+
+    --k-max-width: 1100px;
+    --k-radius: 6px;
+  }
+
+  /* ----- Kamcia Dark mode ----- */
+  [data-theme="dark"] {
+    --k-bg: #1e1a15;
+    --k-bg-alt: #2a2420;
+    --k-text: #e8ddd0;
+    --k-text-light: #c8baa8;
+    --k-accent: #c8a878;
+    --k-accent-dark: #d4b888;
+    --k-accent-light: #a08060;
+    --k-white: #2a2420;
+    --k-border: #4a3e32;
+    --k-success: #7aae7e;
+    --k-error: #c87070;
+  }
+
+  /* ----- Dark mode image filter ----- */
+  [data-theme="dark"] img:not(.k-no-filter) {
+    filter: brightness(0.9);
+  }
+
+  /* --- Skip link: hidden until Tab focus (WCAG 2.4.1) --- */
+  .k-skip-link {
+    position: absolute;
+    top: -100%;
+    left: 0;
+    background: var(--k-accent-dark);
+    color: var(--k-white);
+    padding: 0.75rem 1.25rem;
+    z-index: 10000;
+    font-size: 0.875rem;
+  }
+  .k-skip-link:focus {
+    top: 0;
+  }
+
+  /* --- Focus indicators (WCAG 2.4.7) --- */
+  a:focus,
+  button:focus {
+    outline: 3px solid var(--k-accent);
+    outline-offset: 2px;
+  }
+  a:focus:not(:focus-visible),
+  button:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* --- Anti-bot: honeypot field (invisible) --- */
+  .form-hp {
+    position: absolute;
+    left: -9999px;
+    top: -9999px;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; scroll-behavior: smooth; background-color: var(--k-bg); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    font-family: var(--k-font-body);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--k-text);
+    background: transparent;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--k-font-heading);
+    color: var(--k-text);
+    line-height: 1.25;
+    font-weight: 400;
+  }
+
+  h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+  h3 { font-size: clamp(1.25rem, 3vw, 1.5rem); }
+
+  p { margin-bottom: 1rem; }
+
+  a {
+    color: var(--k-accent-dark);
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+  a:hover { color: var(--k-accent); }
+
+  img { max-width: 100%; height: auto; display: block; }
+
+  /* --- Container --- */
+  .k-container {
+    width: 100%;
+    max-width: var(--k-max-width);
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  /* --- Buttons --- */
+  .k-btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    font-family: var(--k-font-heading);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-align: center;
+    border: none;
+    border-radius: var(--k-radius);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  .k-btn-primary {
+    background-color: var(--k-accent-dark);
+    color: var(--k-white);
+  }
+  .k-btn-primary:hover {
+    background-color: var(--k-accent-dark);
+    color: var(--k-white);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--k-accent-dark) 25%, transparent);
+  }
+
+  .k-btn-outline {
+    background: transparent;
+    color: var(--k-accent-dark);
+    border: 1.5px solid var(--k-accent);
+  }
+  .k-btn-outline:hover {
+    background-color: var(--k-accent);
+    color: var(--k-white);
+  }
+
+  /* --- Section titles --- */
+  .k-section-title {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    position: relative;
+  }
+  .k-section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 1.5px;
+    background: var(--k-accent);
+    margin: 0.75rem auto 0;
+  }
+
+  /* --- Forms --- */
+  .k-form { max-width: 520px; margin: 0 auto; }
+
+  .k-form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .k-form-group label {
+    display: block;
+    font-family: var(--k-font-heading);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--k-text-light);
+    margin-bottom: 0.35rem;
+    letter-spacing: 0.02em;
+  }
+
+  .k-form-group input,
+  .k-form-group textarea {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    font-family: var(--k-font-body);
+    font-size: 0.95rem;
+    color: var(--k-text);
+    background: var(--k-white);
+    border: 1.5px solid var(--k-border);
+    border-radius: var(--k-radius);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .k-form-group input:focus,
+  .k-form-group textarea:focus {
+    border-color: var(--k-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--k-accent) 15%, transparent);
+    outline: 2px solid transparent;
+  }
+
+  .k-form-group textarea { resize: vertical; }
+
+  .k-form .k-btn { width: 100%; margin-top: 0.5rem; }
+
+  /* --- RODO/GDPR consent checkbox --- */
+  .k-form-group--consent {
+    margin-top: 0.25rem;
+  }
+
+  .k-consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--k-text-light);
+    cursor: pointer;
+  }
+
+  .k-consent-label input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--k-accent);
+    cursor: pointer;
+  }
+
+  .k-consent-label a {
+    color: var(--k-accent-dark);
+    text-decoration: underline;
+  }
+
+  .k-consent-label a:hover {
+    color: var(--k-accent);
+  }
+
+  .k-consent-terms-note {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--k-text);
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+    padding-left: 1.625rem;
+  }
+
+  .k-consent-terms-note a {
+    color: var(--k-accent-dark);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .k-consent-terms-note a:hover {
+    color: var(--k-accent);
+  }
+
+  /* ----- Kamcia legal pages ----- */
+  .legal-updated {
+    text-align: center;
+    color: var(--k-text-light);
+    font-size: 0.875rem;
+    font-style: italic;
+    margin-bottom: 2.5rem;
+  }
+
+  .legal-content {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .legal-section {
+    margin-bottom: 2rem;
+  }
+
+  .legal-section h2 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--k-accent-dark);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.01em;
+  }
+
+  .legal-section p {
+    color: var(--k-text);
+    line-height: 1.8;
+    margin-bottom: 0.75rem;
+  }
+
+  .legal-section ul,
+  .legal-section ol {
+    padding-left: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .legal-section li {
+    color: var(--k-text);
+    line-height: 1.8;
+    margin-bottom: 0.25rem;
+  }
+
+  .legal-section a {
+    color: var(--k-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .legal-section a:hover {
+    color: var(--k-accent-dark);
+  }
+
+  .k-field-error {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--k-error);
+    margin-top: 0.25rem;
+    min-height: 0;
+  }
+  .k-field-error:empty { display: none; }
+
+  .k-form-group input[aria-invalid="true"],
+  .k-form-group textarea[aria-invalid="true"] {
+    border-color: var(--k-error);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--k-error) 15%, transparent);
+  }
+
+  .k-form-status {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    min-height: 1.5em;
+  }
+  .k-form-status.success { color: var(--k-success, #5a8a5e); }
+  .k-form-status.error { color: var(--k-error, #a85454); }
+
+  /* --- Animations --- */
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .animate-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+  .animate-on-scroll.delay-1 { transition-delay: 0.1s; }
+  .animate-on-scroll.delay-2 { transition-delay: 0.2s; }
+  .animate-on-scroll.delay-3 { transition-delay: 0.3s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-on-scroll { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* --- Modal base --- */
+  .k-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  .k-modal.is-open { opacity: 1; visibility: visible; }
+
+  .k-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--k-text) 60%, transparent);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    cursor: pointer;
+  }
+
+  .k-modal-content {
+    position: relative;
+    background: var(--k-white);
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    max-width: 480px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px color-mix(in srgb, var(--k-text) 20%, transparent);
+    transform: translateY(16px);
+    transition: transform 0.3s ease;
+  }
+  .k-modal.is-open .k-modal-content { transform: translateY(0); }
+
+  .k-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: var(--k-bg);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    color: var(--k-text-light);
+    transition: background-color 0.2s ease;
+    line-height: 1;
+  }
+  .k-modal-close:hover { background: var(--k-bg-alt); }
+
+  .k-modal-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.4rem;
+    padding-right: 2rem;
+  }
+  .k-modal-content > p {
+    color: var(--k-text-light);
+    font-size: 0.9375rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .k-modal-content .k-form { max-width: 100%; }
+
+  /* --- Header (sticky) --- */
+  .k-header {
+    padding: 1.25rem 0 0.5rem;
+    text-align: center;
+    background: color-mix(in srgb, var(--k-bg) 95%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .k-header.is-scrolled {
+    border-bottom-color: var(--k-border);
+    box-shadow: 0 2px 20px color-mix(in srgb, var(--k-text) 6%, transparent);
+  }
+
+  .k-logo {
+    font-family: var(--k-font-script);
+    font-size: clamp(2.25rem, 6vw, 3.5rem);
+    font-weight: 400;
+    color: var(--k-text);
+    letter-spacing: 0.01em;
+    margin-bottom: 0.75rem;
+  }
+
+  .k-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+  }
+
+  .k-nav a {
+    font-family: var(--k-font-heading);
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--k-text-light);
+    padding: 0.35rem 0.75rem;
+    letter-spacing: 0.04em;
+    transition: color 0.25s ease;
+    white-space: nowrap;
+  }
+  .k-nav a:hover { color: var(--k-accent); }
+
+  .k-nav-sep {
+    color: var(--k-border);
+    font-size: 0.8rem;
+    user-select: none;
+  }
+
+  /* --- Footer --- */
+  .k-footer {
+    padding: 2.5rem 0;
+    text-align: center;
+    border-top: 1px solid var(--k-border);
+    margin-top: 1rem;
+  }
+
+  .k-footer p {
+    font-size: 0.85rem;
+    color: var(--k-text-light);
+    margin: 0;
+  }
+
+  .k-ig-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--k-font-heading);
+    font-size: 1rem;
+    color: var(--k-text-light);
+    margin-bottom: 0.75rem;
+    transition: color 0.25s ease;
+  }
+  .k-ig-link:hover { color: var(--k-accent); }
+  .k-ig-link svg { width: 18px; height: 18px; }
+
+  /* --- Gallery (shared for subpages) --- */
+  .k-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.75rem;
+  }
+
+  .k-gallery-item {
+    background: var(--k-white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px color-mix(in srgb, var(--k-text) 6%, transparent);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .k-gallery-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 28px color-mix(in srgb, var(--k-text) 12%, transparent);
+  }
+
+  .k-gallery-img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+  .k-gallery-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .k-gallery-item:hover .k-gallery-img img {
+    transform: scale(1.03);
+  }
+
+  .k-gallery-info {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+  .k-gallery-info h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+  .k-gallery-info p {
+    font-size: 0.875rem;
+    color: var(--k-text-light);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .k-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--k-font-heading);
+    font-size: 0.95rem;
+    color: var(--k-text-light);
+    margin-bottom: 2rem;
+    transition: color 0.25s ease;
+  }
+  .k-back-link:hover { color: var(--k-accent); }
+
+  /* ============================================
+     DECORATIVE BACKGROUNDS — Paw Prints & Contours
+     ============================================ */
+
+  /* Subtle paper grain texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    contain: strict;
+    background:
+      repeating-conic-gradient(
+        color-mix(in srgb, var(--k-accent) 3%, transparent) 0% 25%,
+        transparent 0% 50%
+      ) 0 0 / 4px 4px;
+  }
+
+  /* Paw print pattern overlay — scattered across the page */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    contain: strict;
+    opacity: 0.22;
+    background-image: url('/polskatsanddogs/bg-paws.svg');
+    background-size: 600px 500px;
+    background-repeat: repeat;
+  }
+
+  /* Cat silhouette on About section */
+  .about {
+    position: relative;
+    overflow: hidden;
+  }
+  .about::after {
+    content: '';
+    position: absolute;
+    right: 10px;
+    bottom: 10%;
+    width: 160px;
+    height: 220px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.25;
+    background: url('/polskatsanddogs/bg-cat.svg') no-repeat center / contain;
+  }
+
+  /* Dog silhouette on Contact section */
+  .contact {
+    position: relative;
+    overflow: hidden;
+  }
+  .contact::after {
+    content: '';
+    position: absolute;
+    left: 10px;
+    bottom: 8%;
+    width: 180px;
+    height: 240px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.25;
+    background: url('/polskatsanddogs/bg-dog.svg') no-repeat center / contain;
+  }
+
+  /* Paw accent on section title underlines */
+  .k-section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 1.5px;
+    background: var(--k-accent);
+    margin: 0.75rem auto 0;
+  }
+
+  /* Gallery pages: subtle paw trail along the left edge */
+  .k-gallery-grid {
+    position: relative;
+  }
+  .k-gallery-grid::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -60px;
+    width: 40px;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.1;
+    background-image: url('/polskatsanddogs/bg-paws.svg');
+    background-size: 120px 100px;
+    background-repeat: repeat-y;
+  }
+
+  /* Footer paw trail divider */
+  .k-footer {
+    position: relative;
+  }
+  .k-footer::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 24px;
+    pointer-events: none;
+    opacity: 0.15;
+    background-image: url('/polskatsanddogs/bg-paws.svg');
+    background-size: 200px 170px;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* Larger silhouettes on wider screens */
+  @media (min-width: 768px) {
+    .about::after {
+      right: 15px;
+      width: 200px;
+      height: 275px;
+      opacity: 0.2;
+    }
+
+    .contact::after {
+      left: 15px;
+      width: 220px;
+      height: 290px;
+      opacity: 0.2;
+    }
+
+    .k-gallery-grid::before {
+      left: -80px;
+      width: 55px;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .about::after {
+      right: 40px;
+      width: 240px;
+      height: 330px;
+    }
+
+    .contact::after {
+      left: 40px;
+      width: 260px;
+      height: 345px;
+    }
+  }
+
+  /* ============================================
+     LIGHTBOX — Fullscreen image viewer
+     ============================================ */
+  .k-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: color-mix(in srgb, var(--k-text) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+    cursor: pointer;
+  }
+  .k-lightbox.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+  .k-lightbox img {
+    max-width: 92vw;
+    max-height: 88vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 20px 80px color-mix(in srgb, var(--k-text) 40%, transparent);
+    transform: scale(0.92);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: default;
+  }
+  .k-lightbox.is-open img {
+    transform: scale(1);
+  }
+  .k-lightbox-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: color-mix(in srgb, var(--k-bg) 12%, transparent);
+    border-radius: 50%;
+    color: var(--k-bg);
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+    line-height: 1;
+  }
+  .k-lightbox-close:hover { background: color-mix(in srgb, var(--k-bg) 25%, transparent); }
+  .k-lightbox-hint {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--k-font-heading);
+    font-size: 0.85rem;
+    color: color-mix(in srgb, var(--k-bg) 50%, transparent);
+    letter-spacing: 0.05em;
+  }
+
+  /* Gallery images cursor hint */
+  .k-gallery-img img { cursor: zoom-in; }
+
+  /* ============================================
+     SECTION DIVIDERS — Paw trail transitions
+     ============================================ */
+  .k-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 0.5rem 0;
+    overflow: hidden;
+  }
+  .k-divider-line {
+    flex: 1;
+    max-width: 120px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--k-accent-light), transparent);
+  }
+  .k-divider-paw {
+    opacity: 0.35;
+    flex-shrink: 0;
+  }
+  .k-divider-paw svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--k-accent);
+  }
+
+  /* ============================================
+     ABOUT PHOTO — Artistic "pinned photo" frame
+     ============================================ */
+  .about-photo--framed {
+    position: relative;
+    display: inline-block;
+  }
+  .about-photo--framed img {
+    transform: rotate(-2deg);
+    border: 5px solid var(--k-white);
+    box-shadow:
+      0 4px 12px color-mix(in srgb, var(--k-text) 10%, transparent),
+      0 12px 40px color-mix(in srgb, var(--k-text) 15%, transparent);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .about-photo--framed:hover img {
+    transform: rotate(0deg);
+    box-shadow:
+      0 8px 20px color-mix(in srgb, var(--k-text) 12%, transparent),
+      0 20px 50px color-mix(in srgb, var(--k-text) 18%, transparent);
+  }
+  /* Decorative tape strip */
+  .about-photo--framed::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%) rotate(1deg);
+    width: 60px;
+    height: 18px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--k-accent-light) 50%, transparent), color-mix(in srgb, var(--k-accent) 35%, transparent));
+    border-radius: 2px;
+    z-index: 2;
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--k-text) 10%, transparent);
+  }
+  /* Subtle corner decoration (bottom-right) */
+  .about-photo--framed::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    right: -4px;
+    width: 24px;
+    height: 24px;
+    border-right: 2px solid var(--k-accent-light);
+    border-bottom: 2px solid var(--k-accent-light);
+    opacity: 0.4;
+    border-radius: 0 0 4px 0;
+  }
+
+  /* --- Subpage main padding --- */
+  .k-legal-main { padding: 2rem 0 4rem; }
+
+  /* --- Gallery cross-links --- */
+  .gallery-crosslinks {
+    text-align: center;
+    margin-top: 2rem;
+    font-family: var(--k-font-heading);
+    font-size: 1rem;
+    color: var(--k-text-light);
+  }
+  .gallery-crosslinks p {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+  .gallery-crosslinks a {
+    color: var(--k-accent-dark);
+    transition: color 0.25s ease;
+  }
+  .gallery-crosslinks a:hover { color: var(--k-accent); }
+  .gallery-crosslinks span { color: var(--k-border); margin: 0 0.5rem; }
+
+  /* --- Print styles --- */
+  @media print {
+    body::before, body::after,
+    .k-header, .k-footer::before,
+    .k-skip-link, .k-lightbox,
+    .k-modal, .k-divider,
+    .about::after, .contact::after,
+    .k-gallery-grid::before { display: none !important; }
+
+    body { background: #fff; color: #000; font-size: 12pt; line-height: 1.6; }
+    a { color: #000; text-decoration: underline; }
+    a[href]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #555; }
+    a[href^="#"]::after, a[href^="javascript"]::after { content: ""; }
+    img { max-width: 100% !important; page-break-inside: avoid; }
+    h1, h2, h3 { page-break-after: avoid; color: #000; }
+    .k-container { max-width: 100%; padding: 0; }
+    .k-footer { border-top: 1px solid #ccc; padding: 1rem 0; }
+    .k-gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .k-gallery-item { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; }
+    .k-btn { border: 1px solid #000; background: transparent !important; color: #000 !important; }
+  }
+
+  /* --- Responsive --- */
+  @media (min-width: 768px) {
+    .k-container { padding: 0 2rem; }
+  }
+</style>

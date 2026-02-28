@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import KamciaLayout from '../layouts/KamciaLayout.astro';
+import KamciaHeader from '../components/KamciaHeader.astro';
+import KamciaFooter from '../components/KamciaFooter.astro';
+
+import img1 from '../assets/portrety/1.png';
+import img3 from '../assets/portrety/3.png';
+import img5 from '../assets/portrety/5.png';
+import img9 from '../assets/portrety/9.png';
+
+const base = '/polskatsanddogs';
+
+const paintings = [
+  { title: "Small Terrier Portrait", info: "Pastels on paper", img: img1, alt: "Pastel portrait of a small terrier with expressive eyes and soft brown fur" },
+  { title: "Springer Spaniel", info: "Pastels on paper", img: img3, alt: "Pastel drawing of a Springer Spaniel with spotted coat and floppy ears" },
+  { title: "White Cat", info: "Pastels on paper", img: img5, alt: "Delicate pastel portrait of a white cat with bright blue eyes on paper" },
+  { title: "Cream Dog Portrait", info: "Pastels on paper", img: img9, alt: "Soft pastel portrait of a cream-coloured dog with a gentle, calm expression" },
+];
+
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://adrwis.github.io/polskatsanddogs/" },
+    { "@type": "ListItem", "position": 2, "name": "Pastels", "item": "https://adrwis.github.io/polskatsanddogs/pastels" }
+  ]
+};
+---
+
+<KamciaLayout title="Pastels — Kamila Wiśniewska" description="Soft, delicate pastel pet portraits on paper by Kamila Wiśniewska. The velvety texture of pastels captures the gentleness of every furry companion.">
+
+  <KamciaHeader />
+
+  <main id="main-content" class="k-legal-main">
+    <div class="k-container">
+      <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
+      <a href={`${base}/#portfolio`} class="k-back-link">&larr; Back to Portfolio</a>
+      <h1 class="k-section-title animate-on-scroll">Pastels</h1>
+      <p class="gallery-intro animate-on-scroll delay-1">
+        Soft, delicate pastel portraits on paper. The velvety texture of pastels
+        brings out the gentleness and warmth of every furry face.
+      </p>
+
+      <div class="k-gallery-grid">
+        {paintings.map((p, i) => (
+          <div class={`k-gallery-item animate-on-scroll delay-${(i % 3) + 1}`}>
+            <div class="k-gallery-img">
+              <Image
+                src={p.img}
+                alt={p.alt}
+                widths={[400, 600]}
+                sizes="(min-width: 768px) 33vw, 100vw"
+                loading="lazy"
+              />
+            </div>
+            <div class="k-gallery-info">
+              <h3>{p.title}</h3>
+              <p>{p.info}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="gallery-cta animate-on-scroll">
+        <p>Want a pastel portrait of your pet? Let's make it happen.</p>
+        <a href={`${base}/#order`} class="k-btn k-btn-primary">Order a Painting</a>
+      </div>
+
+      <nav class="gallery-crosslinks animate-on-scroll" aria-label="Other galleries">
+        <p>Explore more:</p>
+        <a href={`${base}/oil-paintings`}>Oil Paintings</a>
+        <span aria-hidden="true">|</span>
+        <a href={`${base}/pencils`}>Pencils</a>
+      </nav>
+    </div>
+  </main>
+
+  <KamciaFooter />
+
+</KamciaLayout>
+
+<style>
+  .gallery-intro {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    color: var(--k-text-light);
+    font-style: italic;
+    font-family: var(--k-font-heading);
+    font-size: 1.05rem;
+  }
+
+  .gallery-cta {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--k-border);
+  }
+  .gallery-cta p {
+    font-family: var(--k-font-heading);
+    font-size: 1.1rem;
+    color: var(--k-text-light);
+    margin-bottom: 1rem;
+  }
+</style>

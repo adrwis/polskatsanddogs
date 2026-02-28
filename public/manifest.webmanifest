@@ -1,0 +1,37 @@
+{
+  "name": "Kamila Wiśniewska — Pet Portrait Artist",
+  "short_name": "KW Portraits",
+  "description": "Handcrafted pet portraits in oil, pastel, and pencil by Kamila Wiśniewska.",
+  "start_url": "/polskatsanddogs/",
+  "scope": "/polskatsanddogs/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#8B6F4E",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/polskatsanddogs/favicon-kamcia.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/polskatsanddogs/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/polskatsanddogs/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/polskatsanddogs/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import KamciaLayout from '../layouts/KamciaLayout.astro';
+import KamciaHeader from '../components/KamciaHeader.astro';
+import KamciaFooter from '../components/KamciaFooter.astro';
+
+import img2 from '../assets/portrety/2.png';
+import img4 from '../assets/portrety/4.png';
+import img8 from '../assets/portrety/8.png';
+
+const base = '/polskatsanddogs';
+
+const drawings = [
+  { title: "Black Dog with Bandana", info: "Pastel pencils on paper", img: img2, alt: "Detailed pencil drawing of a black dog wearing a colourful bandana" },
+  { title: "Christmas Scene", info: "Pencil and watercolor illustration", img: img4, alt: "Festive pencil and watercolour illustration of pets in a Christmas scene" },
+  { title: "Scruffy Terrier", info: "Pastel pencils on paper", img: img8, alt: "Pastel pencil portrait of a scruffy terrier with wiry fur and bright eyes" },
+];
+
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://adrwis.github.io/polskatsanddogs/" },
+    { "@type": "ListItem", "position": 2, "name": "Pencils", "item": "https://adrwis.github.io/polskatsanddogs/pencils" }
+  ]
+};
+---
+
+<KamciaLayout title="Pencils — Kamila Wiśniewska" description="Detailed pencil pet portraits with incredible precision by Kamila Wiśniewska. Every strand of fur captured with pastel pencils on fine paper.">
+
+  <KamciaHeader />
+
+  <main id="main-content" class="k-legal-main">
+    <div class="k-container">
+      <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
+      <a href={`${base}/#portfolio`} class="k-back-link">&larr; Back to Portfolio</a>
+      <h1 class="k-section-title animate-on-scroll">Pencils</h1>
+      <p class="gallery-intro animate-on-scroll delay-1">
+        Detailed pencil portraits with incredible precision. Every strand of fur,
+        every glint in the eye — captured with pastel pencils on fine paper.
+      </p>
+
+      <div class="k-gallery-grid">
+        {drawings.map((p, i) => (
+          <div class={`k-gallery-item animate-on-scroll delay-${(i % 3) + 1}`}>
+            <div class="k-gallery-img">
+              <Image
+                src={p.img}
+                alt={p.alt}
+                widths={[400, 600]}
+                sizes="(min-width: 768px) 33vw, 100vw"
+                loading="lazy"
+              />
+            </div>
+            <div class="k-gallery-info">
+              <h3>{p.title}</h3>
+              <p>{p.info}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="gallery-cta animate-on-scroll">
+        <p>Interested in a pencil portrait? Let's bring your pet to life on paper.</p>
+        <a href={`${base}/#order`} class="k-btn k-btn-primary">Order a Painting</a>
+      </div>
+
+      <nav class="gallery-crosslinks animate-on-scroll" aria-label="Other galleries">
+        <p>Explore more:</p>
+        <a href={`${base}/oil-paintings`}>Oil Paintings</a>
+        <span aria-hidden="true">|</span>
+        <a href={`${base}/pastels`}>Pastels</a>
+      </nav>
+    </div>
+  </main>
+
+  <KamciaFooter />
+
+</KamciaLayout>
+
+<style>
+  .gallery-intro {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    color: var(--k-text-light);
+    font-style: italic;
+    font-family: var(--k-font-heading);
+    font-size: 1.05rem;
+  }
+
+  .gallery-cta {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--k-border);
+  }
+  .gallery-cta p {
+    font-family: var(--k-font-heading);
+    font-size: 1.1rem;
+    color: var(--k-text-light);
+    margin-bottom: 1rem;
+  }
+</style>

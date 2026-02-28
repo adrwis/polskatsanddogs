@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="220" viewBox="0 0 160 220" fill="none" stroke="#C8AD8C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Head -->
+  <circle cx="80" cy="55" r="22"/>
+  <!-- Left ear -->
+  <path d="M62,42 L52,15 L72,35"/>
+  <!-- Right ear -->
+  <path d="M98,42 L108,15 L88,35"/>
+  <!-- Eyes -->
+  <ellipse cx="72" cy="52" rx="3.5" ry="2.5" fill="#C8AD8C"/>
+  <ellipse cx="88" cy="52" rx="3.5" ry="2.5" fill="#C8AD8C"/>
+  <!-- Nose -->
+  <path d="M78,60 L80,63 L82,60" fill="#C8AD8C"/>
+  <!-- Whiskers -->
+  <line x1="70" y1="60" x2="45" y2="57" stroke-width="1.8"/>
+  <line x1="70" y1="63" x2="42" y2="65" stroke-width="1.8"/>
+  <line x1="90" y1="60" x2="115" y2="57" stroke-width="1.8"/>
+  <line x1="90" y1="63" x2="118" y2="65" stroke-width="1.8"/>
+  <!-- Body left -->
+  <path d="M62,72 C50,90 42,120 45,155 C47,175 55,190 70,195"/>
+  <!-- Body right -->
+  <path d="M98,72 C110,90 118,120 115,155 C113,175 105,190 90,195"/>
+  <!-- Paws -->
+  <path d="M70,195 C75,200 85,200 90,195"/>
+  <!-- Tail -->
+  <path d="M110,150 C125,140 138,120 140,105 C141,95 135,92 132,100 C128,115 125,135 118,148"/>
+</svg>

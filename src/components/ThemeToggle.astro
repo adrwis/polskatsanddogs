@@ -1,0 +1,90 @@
+---
+// ThemeToggle.astro - Light / Dark mode toggle for Kamcia
+// Cycles: light -> dark -> light
+---
+
+<button
+  class="theme-toggle"
+  type="button"
+  aria-label="Toggle theme"
+  title="Toggle theme"
+>
+  <svg class="theme-icon theme-icon--light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <circle cx="12" cy="12" r="5"/>
+    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+  </svg>
+  <svg class="theme-icon theme-icon--dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+  </svg>
+</button>
+
+<style>
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: 1.5px solid var(--k-border);
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--k-accent);
+    transition: all 0.2s ease;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .theme-toggle:hover {
+    background-color: var(--k-bg-alt);
+    border-color: var(--k-accent-dark);
+  }
+
+  .theme-icon {
+    width: 20px;
+    height: 20px;
+    display: none;
+  }
+
+  /* Show correct icon based on current theme */
+  :global([data-theme="dark"]) .theme-icon--dark { display: block; }
+  :global(:root:not([data-theme])) .theme-icon--light,
+  :global([data-theme="light"]) .theme-icon--light { display: block; }
+</style>
+
+<script>
+  function initThemeToggle() {
+    const toggle = document.querySelector('.theme-toggle');
+    if (!toggle) return;
+
+    function getTheme(): string {
+      const stored = localStorage.getItem('theme') || 'light';
+      return stored === 'dark' ? 'dark' : 'light';
+    }
+
+    function setTheme(theme: string) {
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      localStorage.setItem('theme', theme);
+
+      const label = theme === 'dark'
+        ? 'Switch to light mode'
+        : 'Switch to dark mode';
+      toggle.setAttribute('aria-label', label);
+    }
+
+    toggle.addEventListener('click', () => {
+      setTheme(getTheme() === 'light' ? 'dark' : 'light');
+    });
+
+    // Apply saved theme on load
+    setTheme(getTheme());
+  }
+
+  // Run on initial load and after View Transitions
+  initThemeToggle();
+  document.addEventListener('astro:after-swap', initThemeToggle);
+</script>

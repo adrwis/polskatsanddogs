@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" fill="none">
+  <!-- === PLAYFUL DOG IN PLAY BOW (left) === -->
+  <g stroke="#B8956A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Head -->
+    <circle cx="130" cy="155" r="28"/>
+    <!-- Floppy ear -->
+    <path d="M108,140 C95,132 82,140 84,155 C85,165 92,172 100,168"/>
+    <!-- Eye -->
+    <circle cx="122" cy="150" r="3.5" fill="#B8956A"/>
+    <circle cx="124" cy="148" r="1.2" fill="#FAF7F2"/>
+    <!-- Nose -->
+    <ellipse cx="112" cy="162" rx="5" ry="3.5" fill="#B8956A"/>
+    <!-- Tongue -->
+    <path d="M115,165 C113,174 110,180 115,182 C120,180 118,174 115,165" fill="#D4BC9A" stroke="#C8AD8C" stroke-width="1.5"/>
+    <!-- Body - play bow (front low, rear high) -->
+    <path d="M155,168 C180,178 210,172 235,152 C250,142 260,132 268,134"/>
+    <!-- Front legs stretched forward -->
+    <path d="M140,172 L128,238 C128,246 142,246 142,238 L148,182"/>
+    <path d="M160,177 L150,238 C150,246 164,246 164,238 L165,187"/>
+    <!-- Rear legs standing -->
+    <path d="M248,148 L242,232 C242,240 256,240 256,232 L258,152"/>
+    <path d="M264,140 L270,232 C270,240 284,240 284,232 L278,144"/>
+    <!-- Wagging tail -->
+    <path d="M268,134 C280,112 292,98 288,84 C283,74 273,78 278,92 C282,104 285,116 280,126"/>
+    <!-- Tail motion lines -->
+    <path d="M296,90 L306,84" stroke-width="1.8" opacity="0.6"/>
+    <path d="M298,102 L308,98" stroke-width="1.8" opacity="0.6"/>
+    <path d="M294,78 L302,70" stroke-width="1.8" opacity="0.6"/>
+  </g>
+
+  <!-- === CAT POUNCING (center) === -->
+  <g stroke="#8B6F4E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Head -->
+    <circle cx="430" cy="140" r="24"/>
+    <!-- Left ear pointed -->
+    <path d="M412,124 L400,92 L422,117"/>
+    <!-- Right ear pointed -->
+    <path d="M448,121 L460,88 L438,115"/>
+    <!-- Eyes (almond shaped) -->
+    <ellipse cx="422" cy="136" rx="4.5" ry="3" fill="#8B6F4E"/>
+    <ellipse cx="438" cy="136" rx="4.5" ry="3" fill="#8B6F4E"/>
+    <!-- Eye glints -->
+    <circle cx="424" cy="134.5" r="1.3" fill="#FAF7F2"/>
+    <circle cx="440" cy="134.5" r="1.3" fill="#FAF7F2"/>
+    <!-- Nose triangle -->
+    <path d="M428,145 L430,148 L432,145" fill="#8B6F4E"/>
+    <!-- Whiskers -->
+    <line x1="418" y1="146" x2="390" y2="141" stroke-width="1.5"/>
+    <line x1="418" y1="149" x2="388" y2="152" stroke-width="1.5"/>
+    <line x1="418" y1="152" x2="392" y2="160" stroke-width="1.5"/>
+    <line x1="442" y1="146" x2="470" y2="141" stroke-width="1.5"/>
+    <line x1="442" y1="149" x2="472" y2="152" stroke-width="1.5"/>
+    <line x1="442" y1="152" x2="468" y2="160" stroke-width="1.5"/>
+    <!-- Body arched / pouncing -->
+    <path d="M414,160 C400,182 394,205 398,225"/>
+    <path d="M448,158 C465,178 472,202 468,222"/>
+    <!-- Arched back line -->
+    <path d="M414,160 C422,154 440,152 448,158"/>
+    <!-- Front paw reaching for yarn -->
+    <path d="M398,225 L378,242 C376,248 390,252 392,246 L405,233"/>
+    <path d="M414,238 L410,258 C410,266 424,266 424,258 L420,240"/>
+    <!-- Rear legs -->
+    <path d="M448,240 L444,258 C444,266 458,266 458,258 L454,242"/>
+    <path d="M468,222 L478,244 C478,252 492,252 492,244 L482,226"/>
+    <!-- Elegant curving tail -->
+    <path d="M472,200 C494,182 510,160 515,138 C518,125 510,120 506,130 C500,148 496,172 488,188"/>
+  </g>
+
+  <!-- === YARN BALL === -->
+  <g stroke="#D4BC9A" stroke-width="2.2" stroke-linecap="round">
+    <circle cx="365" cy="248" r="15" stroke-width="2.5"/>
+    <path d="M356,240 C362,246 370,242 368,252"/>
+    <path d="M374,244 C370,250 362,254 366,260"/>
+    <!-- Yarn trail to cat paw -->
+    <path d="M352,254 C340,262 330,256 335,268 C340,280 325,282 318,274" stroke-width="1.8"/>
+  </g>
+
+  <!-- === PUPPY SITTING (right) === -->
+  <g stroke="#B8956A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Big round head -->
+    <circle cx="645" cy="142" r="32"/>
+    <!-- Floppy ears -->
+    <path d="M618,128 C602,120 588,130 590,148 C592,162 600,170 610,166"/>
+    <path d="M672,126 C688,118 702,128 700,146 C698,160 690,168 680,164"/>
+    <!-- Big cute eyes -->
+    <circle cx="632" cy="136" r="5" fill="#B8956A"/>
+    <circle cx="658" cy="136" r="5" fill="#B8956A"/>
+    <!-- Eye highlights -->
+    <circle cx="634" cy="134" r="2" fill="#FAF7F2"/>
+    <circle cx="660" cy="134" r="2" fill="#FAF7F2"/>
+    <!-- Nose -->
+    <ellipse cx="645" cy="152" rx="6" ry="4" fill="#B8956A"/>
+    <!-- Happy mouth -->
+    <path d="M645,156 L645,162 C643,166 639,168 636,166"/>
+    <path d="M645,162 C647,166 651,168 654,166"/>
+    <!-- Body sitting -->
+    <path d="M620,170 C608,192 600,218 605,240 C608,252 620,260 635,260"/>
+    <path d="M670,168 C682,190 690,218 685,240 C682,252 670,260 655,260"/>
+    <!-- Front paws -->
+    <path d="M612,232 L608,258 C608,266 624,266 624,258 L620,238"/>
+    <path d="M670,230 L674,258 C674,266 690,266 690,258 L682,235"/>
+    <!-- Wagging tail -->
+    <path d="M685,235 C700,220 710,202 708,188 C706,178 698,180 700,192 C702,204 698,220 692,230"/>
+    <!-- Tail motion lines -->
+    <path d="M716,192 L726,186" stroke-width="1.8" opacity="0.6"/>
+    <path d="M714,204 L724,200" stroke-width="1.8" opacity="0.6"/>
+  </g>
+
+  <!-- === SCATTERED PAW PRINTS === -->
+  <g fill="#D4BC9A" opacity="0.35">
+    <!-- Between dog and cat -->
+    <g transform="translate(320,190) rotate(-15) scale(0.65)">
+      <ellipse cy="5" rx="6" ry="5"/>
+      <ellipse cx="-7" cy="-4" rx="2.5" ry="3.2" transform="rotate(-15 -7 -4)"/>
+      <ellipse cx="-2.5" cy="-7.5" rx="2.2" ry="2.8"/>
+      <ellipse cx="3" cy="-7" rx="2.2" ry="2.8"/>
+      <ellipse cx="7.5" cy="-3" rx="2.5" ry="3.2" transform="rotate(15 7.5 -3)"/>
+    </g>
+    <!-- Between cat and puppy -->
+    <g transform="translate(560,200) rotate(20) scale(0.55)">
+      <ellipse cy="5" rx="6" ry="5"/>
+      <ellipse cx="-7" cy="-4" rx="2.5" ry="3.2" transform="rotate(-15 -7 -4)"/>
+      <ellipse cx="-2.5" cy="-7.5" rx="2.2" ry="2.8"/>
+      <ellipse cx="3" cy="-7" rx="2.2" ry="2.8"/>
+      <ellipse cx="7.5" cy="-3" rx="2.5" ry="3.2" transform="rotate(15 7.5 -3)"/>
+    </g>
+    <!-- Top left -->
+    <g transform="translate(60,70) rotate(-30) scale(0.5)">
+      <ellipse cy="5" rx="6" ry="5"/>
+      <ellipse cx="-7" cy="-4" rx="2.5" ry="3.2" transform="rotate(-15 -7 -4)"/>
+      <ellipse cx="-2.5" cy="-7.5" rx="2.2" ry="2.8"/>
+      <ellipse cx="3" cy="-7" rx="2.2" ry="2.8"/>
+      <ellipse cx="7.5" cy="-3" rx="2.5" ry="3.2" transform="rotate(15 7.5 -3)"/>
+    </g>
+    <!-- Top right -->
+    <g transform="translate(740,80) rotate(35) scale(0.5)">
+      <ellipse cy="5" rx="6" ry="5"/>
+      <ellipse cx="-7" cy="-4" rx="2.5" ry="3.2" transform="rotate(-15 -7 -4)"/>
+      <ellipse cx="-2.5" cy="-7.5" rx="2.2" ry="2.8"/>
+      <ellipse cx="3" cy="-7" rx="2.2" ry="2.8"/>
+      <ellipse cx="7.5" cy="-3" rx="2.5" ry="3.2" transform="rotate(15 7.5 -3)"/>
+    </g>
+  </g>
+
+  <!-- === FLOATING HEARTS === -->
+  <g fill="none" stroke="#D4BC9A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Heart 1 -->
+    <path d="M305,95 C305,87 295,83 290,90 C285,83 275,87 275,95 C275,107 290,115 290,115 C290,115 305,107 305,95Z" opacity="0.45"/>
+    <!-- Heart 2 smaller -->
+    <path d="M540,78 C540,72 533,69 529,74 C525,69 518,72 518,78 C518,86 529,92 529,92 C529,92 540,86 540,78Z" opacity="0.35" stroke-width="1.5"/>
+    <!-- Heart 3 tiny -->
+    <path d="M188,68 C188,64 183,62 181,66 C179,62 174,64 174,68 C174,73 181,77 181,77 C181,77 188,73 188,68Z" opacity="0.3" stroke-width="1.2"/>
+  </g>
+</svg>
