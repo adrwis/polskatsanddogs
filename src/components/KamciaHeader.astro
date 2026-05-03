@@ -203,11 +203,12 @@ const prefix = isHome ? '' : base;
 </style>
 
 <script>
-  // Hamburger menu toggle
-  const kToggle = document.querySelector('.k-menu-toggle');
-  const kNav = document.getElementById('k-nav');
+  // Hamburger menu toggle — re-bind after each View Transition swap (header DOM is replaced)
+  function kInitHeader() {
+    const kToggle = document.querySelector<HTMLButtonElement>('.k-menu-toggle');
+    const kNav = document.getElementById('k-nav');
+    if (!kToggle || !kNav) return;
 
-  if (kToggle && kNav) {
     kToggle.addEventListener('click', () => {
       const isOpen = kToggle.getAttribute('aria-expanded') === 'true';
       kToggle.setAttribute('aria-expanded', (!isOpen).toString());
@@ -215,7 +216,6 @@ const prefix = isHome ? '' : base;
       kToggle.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
     });
 
-    // Close menu on nav link click
     kNav.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         kToggle.setAttribute('aria-expanded', 'false');
@@ -224,4 +224,7 @@ const prefix = isHome ? '' : base;
       });
     });
   }
+
+  kInitHeader();
+  document.addEventListener('astro:page-load', kInitHeader);
 </script>

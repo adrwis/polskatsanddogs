@@ -488,17 +488,13 @@ const base = '/polskatsanddogs';
   import { initAntiBot } from '../scripts/anti-bot';
   import { handleFormSubmit, enhanceFormA11y } from '../scripts/form-submit';
 
-  // Initialize anti-bot protection
-  initAntiBot();
-
-  // Enhance forms with aria-invalid/aria-describedby (WCAG 3.3.1)
-  document.querySelectorAll<HTMLFormElement>('.k-form').forEach(enhanceFormA11y);
-
   // ===== ORDER MODAL =====
+  // Re-query modal each time — captured references go stale across View Transitions swaps.
   let _orderTrigger: Element | null = null;
-  const modal = document.getElementById('order-modal');
+  const getModal = () => document.getElementById('order-modal');
 
   function openModal() {
+    const modal = getModal();
     if (!modal) return;
     _orderTrigger = document.activeElement;
     modal.classList.add('is-open');
@@ -508,6 +504,7 @@ const base = '/polskatsanddogs';
   }
 
   function closeModal() {
+    const modal = getModal();
     if (!modal || !modal.classList.contains('is-open')) return;
     if ((window as any)._kReleaseFocus) (window as any)._kReleaseFocus(modal, _orderTrigger);
     modal.classList.remove('is-open');
@@ -519,17 +516,18 @@ const base = '/polskatsanddogs';
     if (status) { status.className = 'k-form-status'; status.textContent = ''; }
   }
 
-  document.addEventListener('click', (e) => {
-    if ((e.target as Element).closest('[data-open-order]')) { e.preventDefault(); openModal(); }
-    if ((e.target as Element).closest('[data-close-order]')) closeModal();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal?.classList.contains('is-open')) closeModal();
-  });
-
-  // ===== FORM SUBMISSIONS =====
-  const contactForm = document.getElementById('contact-form') as HTMLFormElement | null;
-  const orderForm = document.getElementById('order-form') as HTMLFormElement | null;
+  // Document-level handlers persist across View Transitions, so register only once.
+  if (!(window as any)._kIndexDocBound) {
+    (window as any)._kIndexDocBound = true;
+    document.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('[data-open-order]')) { e.preventDefault(); openModal(); }
+      if ((e.target as Element).closest('[data-close-order]')) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      const modal = getModal();
+      if (e.key === 'Escape' && modal?.classList.contains('is-open')) closeModal();
+    });
+  }
 
   const contactT = {
     botSuccess: 'Thank you! Your message has been sent.',
@@ -545,17 +543,32 @@ const base = '/polskatsanddogs';
     error: 'Something went wrong. Please try again or email me directly.',
   };
 
-  contactForm?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const status = document.getElementById('contact-status')!;
-    await handleFormSubmit(e.target as HTMLFormElement, status, contactT);
-  });
+  // Per-page setup — re-runs each time index.astro mounts (incl. after View Transitions swap)
+  function kInitIndexPage() {
+    initAntiBot();
 
-  orderForm?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const status = document.getElementById('order-status')!;
-    await handleFormSubmit(e.target as HTMLFormElement, status, orderT, {
-      onSuccess: () => setTimeout(closeModal, 2000),
+    // Enhance forms with aria-invalid/aria-describedby (WCAG 3.3.1)
+    document.querySelectorAll<HTMLFormElement>('.k-form').forEach(enhanceFormA11y);
+
+    // Form submit handlers — re-bind to the new form nodes after each swap
+    const contactForm = document.getElementById('contact-form') as HTMLFormElement | null;
+    const orderForm = document.getElementById('order-form') as HTMLFormElement | null;
+
+    contactForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('contact-status')!;
+      await handleFormSubmit(e.target as HTMLFormElement, status, contactT);
     });
-  });
+
+    orderForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('order-status')!;
+      await handleFormSubmit(e.target as HTMLFormElement, status, orderT, {
+        onSuccess: () => setTimeout(closeModal, 2000),
+      });
+    });
+  }
+
+  kInitIndexPage();
+  document.addEventListener('astro:page-load', kInitIndexPage);
 </script>

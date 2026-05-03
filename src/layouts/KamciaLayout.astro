@@ -110,60 +110,59 @@ const ogImage = `${siteUrl}${base}/og-kamcia.png`;
   <slot />
 
   <script is:inline>
-    (function() {
-      // === One-time global setup (guarded against View Transitions re-runs) ===
-      if (!window._kGlobalInit) {
-        window._kGlobalInit = true;
+    // === One-time global setup (runs once per session) ===
+    if (!window._kGlobalInit) {
+      window._kGlobalInit = true;
 
-        // Sticky header shadow on scroll (single listener)
-        window._kScrollHandler = function() {
-          var header = document.querySelector('.k-header');
-          if (header) {
-            if (window.scrollY > 10) { header.classList.add('is-scrolled'); }
-            else { header.classList.remove('is-scrolled'); }
+      // Sticky header shadow on scroll (single listener)
+      window._kScrollHandler = function() {
+        var header = document.querySelector('.k-header');
+        if (header) {
+          if (window.scrollY > 10) { header.classList.add('is-scrolled'); }
+          else { header.classList.remove('is-scrolled'); }
+        }
+      };
+      window.addEventListener('scroll', window._kScrollHandler, { passive: true });
+
+      // Focus trap helper (WCAG 2.4.3)
+      window._kTrapFocus = function(container) {
+        var focusable = container.querySelectorAll('a[href], button:not([disabled]), input:not([type="hidden"]), textarea, select, [tabindex]:not([tabindex="-1"])');
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        first.focus();
+        container._focusTrapHandler = function(e) {
+          if (e.key !== 'Tab') return;
+          if (e.shiftKey) {
+            if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+          } else {
+            if (document.activeElement === last) { e.preventDefault(); first.focus(); }
           }
         };
-        window.addEventListener('scroll', window._kScrollHandler, { passive: true });
+        container.addEventListener('keydown', container._focusTrapHandler);
+      };
+      window._kReleaseFocus = function(container, returnEl) {
+        if (container._focusTrapHandler) {
+          container.removeEventListener('keydown', container._focusTrapHandler);
+          delete container._focusTrapHandler;
+        }
+        if (returnEl && returnEl.focus) returnEl.focus();
+      };
 
-        // Focus trap helper (WCAG 2.4.3)
-        window._kTrapFocus = function(container) {
-          var focusable = container.querySelectorAll('a[href], button:not([disabled]), input:not([type="hidden"]), textarea, select, [tabindex]:not([tabindex="-1"])');
-          if (!focusable.length) return;
-          var first = focusable[0];
-          var last = focusable[focusable.length - 1];
-          first.focus();
-          container._focusTrapHandler = function(e) {
-            if (e.key !== 'Tab') return;
-            if (e.shiftKey) {
-              if (document.activeElement === first) { e.preventDefault(); last.focus(); }
-            } else {
-              if (document.activeElement === last) { e.preventDefault(); first.focus(); }
-            }
-          };
-          container.addEventListener('keydown', container._focusTrapHandler);
-        };
-        window._kReleaseFocus = function(container, returnEl) {
-          if (container._focusTrapHandler) {
-            container.removeEventListener('keydown', container._focusTrapHandler);
-            delete container._focusTrapHandler;
-          }
-          if (returnEl && returnEl.focus) returnEl.focus();
-        };
+      // Global Escape key for lightbox (single listener)
+      document.addEventListener('keydown', function(e) {
+        var lb = document.querySelector('.k-lightbox.is-open');
+        if (e.key === 'Escape' && lb) {
+          window._kReleaseFocus(lb, window._kLbTrigger);
+          lb.classList.remove('is-open');
+          lb.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+        }
+      });
+    }
 
-        // Global Escape key for lightbox (single listener)
-        document.addEventListener('keydown', function(e) {
-          var lb = document.querySelector('.k-lightbox.is-open');
-          if (e.key === 'Escape' && lb) {
-            window._kReleaseFocus(lb, window._kLbTrigger);
-            lb.classList.remove('is-open');
-            lb.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
-          }
-        });
-      }
-
-      // === Per-page setup (runs on each View Transition) ===
-
+    // === Per-page setup (runs on initial load AND after each View Transition swap) ===
+    function kInitPage() {
       // Clean up previous observer
       if (window._kObserver) { window._kObserver.disconnect(); window._kObserver = null; }
 
@@ -228,7 +227,10 @@ const ogImage = `${siteUrl}${base}/og-kamcia.png`;
           if (e.target !== lbImg) closeLB();
         });
       }
-    })();
+    }
+
+    kInitPage();
+    document.addEventListener('astro:page-load', kInitPage);
   </script>
 </body>
 </html>
